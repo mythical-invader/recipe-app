@@ -1,0 +1,204 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body {
+    background-color: #f4f4f4;
+}
+
+header nav {
+    background-color: #212121;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+header nav h1 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+header nav form {
+    display: flex;
+    justify-content: center;
+    flex-grow: 1;
+    max-width: 600px;
+}
+
+header nav form input {
+    flex-grow: 1;
+    padding: 10px;
+    font-size: 18px;
+    border: none;
+    border-radius: 4px;
+    margin-right: 10px;
+    outline: none;
+}
+
+header nav form button {
+    padding: 10px 20px;
+    font-size: 18px;
+    background-color: #f04e23;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+header nav form button:hover {
+    background-color: #d1401a;
+}
+
+/* Recipe Container Elements */
+.recipe-container {
+    text-align: center;
+    margin: 40px auto;
+    width: 90%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.recipe {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    padding: 20px;
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.recipe:hover {
+    transform: scale(1.02);
+}
+
+.recipe img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.recipe h3 {
+    margin: 15px 0 10px;
+    font-size: 24px;
+}
+
+.recipe p {
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.recipe span {
+    font-weight: 600;
+}
+
+.recipe button {
+    background-color: #f04e23;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.recipe button:hover {
+    background-color: #d1401a;
+}
+
+/* Recipe Details Modal */
+.recipe-details {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    width: 60%;
+    height: 70%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border-radius: 10px;
+    padding: 30px;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+/* Custom Scrollbar for Pop-up */
+.recipe-details::-webkit-scrollbar {
+    width: 10px;
+}
+
+.recipe-details::-webkit-scrollbar-track {
+    background: #f1f1f1; 
+}
+
+.recipe-details::-webkit-scrollbar-thumb {
+    background: #888; 
+    border-radius: 10px;
+}
+
+.recipe-close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: #f04e23;
+    color: white;
+    border: none;
+    font-size: 24px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.recipe-details-content h2 {
+    margin-bottom: 20px;
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: underline;
+}
+
+.recipe-details-content ul {
+    margin: 20px 0;
+    padding-left: 20px;
+}
+
+.recipe-details-content ul li {
+    margin-bottom: 10px;
+}
+
+.recipe-details-content p {
+    line-height: 1.6;
+    white-space: pre-line; /* Keeps line breaks from the API */
+}
+
+
+@media screen and (max-width: 600px) {
+    header nav {
+        flex-direction: column;
+    }
+    
+    header nav form {
+        width: 100%;
+        margin-top: 20px;
+    }
+    
+    .recipe-details {
+        width: 90%;
+    }
+}
